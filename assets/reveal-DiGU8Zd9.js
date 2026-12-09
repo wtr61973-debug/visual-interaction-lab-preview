@@ -1,0 +1,1 @@
+function n(i){if(!window.matchMedia("(max-width: 767px)").matches)return;const t=i.getBoundingClientRect();if(!t.width||!t.height)return;const e=12;t.top>=e&&t.bottom<=window.innerHeight-e||window.scrollBy({top:t.top-e,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}export{n as r};

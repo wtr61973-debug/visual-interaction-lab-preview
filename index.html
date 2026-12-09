@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio de interacciones visuales</title>  <script type="module" crossorigin src="/visual-interaction-lab-preview/assets/lab-a-IiACTd.js"></script>
+  <link rel="modulepreload" crossorigin href="/visual-interaction-lab-preview/assets/config-DC_iqRQv.js">
+  <link rel="stylesheet" crossorigin href="/visual-interaction-lab-preview/assets/lab-CI3x1eJm.css">
+</head><body>
+<header><div><span class="eyebrow">MOTOR VISUAL · TALLER INDEPENDIENTE</span><h1>Entender haciendo.</h1><p>Prueba una idea, compárala y explica qué te ayudó a comprender.</p></div></header>
+<main>
+<section class="proposal-picker" aria-label="Propuestas para probar">
+ <label>Propuesta A<select id="proposal-a"></select></label><label>Propuesta B<select id="proposal-b"></select></label>
+ <label>Vista<select id="layout"><option value="single">Una propuesta</option><option value="compare">Comparar A y B</option></select></label>
+</section>
+<details id="lab-options" class="lab-options"><summary>Ajustar pantalla, movimiento y escenario</summary>
+<section class="toolbar" aria-label="Configuración del laboratorio">
+ <label>Ancho de cada pantalla<select id="width"><option value="fit">Ajustar al espacio disponible</option><option value="390">Móvil · 390 px</option><option value="320">Móvil pequeño · 320 px</option><option value="768">Tableta · 768 px</option><option value="1100">Escritorio · 1100 px</option></select></label>
+ <label>Movimiento<select id="motion"><option value="system">Según el dispositivo</option><option value="reduced">Reducido / sin desplazamiento</option><option value="animated">Animado</option></select></label>
+ <label>Duración del recorrido<select id="duration"><option value="4">Pausada · 4 s</option><option value="7">Muy pausada · 7 s</option><option value="2">Ágil · 2 s</option></select></label>
+</section>
+<section class="scenario" aria-label="Escenario de prueba"><strong>Mismo escenario para comparar</strong>
+ <label>Transporte<select id="protocol"><option>TCP</option><option>UDP</option></select></label>
+ <label>Envío perdido<select id="lost"><option value="2">Parte 2</option><option value="1">Parte 1</option><option value="3">Parte 3</option><option value="0">Ninguno</option></select></label>
+ <label><input id="recover" type="checkbox"> Incluir recuperación TCP</label>
+ <small>Estos parámetros pertenecen a los ejemplos TCP/UDP. Cada creación puede tener sus propios controles.</small>
+</section></details>
+<p class="preview-note">La propuesta se adapta a tu pantalla. Para comprobar medidas exactas, elige un ancho en Ajustes.</p>
+<div id="comparison-tabs" class="comparison-tabs" role="group" aria-label="Propuesta visible en celular" hidden><button data-slot="a" aria-pressed="true">Ver A</button><button data-slot="b" aria-pressed="false">Ver B</button></div>
+<div class="lab-controls" aria-label="Controles de las vistas previas"><span id="control-scope">Controlando propuesta A</span><button id="step" class="primary-action">Avanzar un paso →</button><button id="pause" aria-pressed="false">Pausar movimiento</button><button id="reset">Reiniciar</button></div>
+<section id="previews" aria-label="Vistas previas"></section>
+<section class="review"><div><span class="eyebrow">REVISIÓN HUMANA · SIN NOTA AUTOMÁTICA</span><h2>¿La interacción enseña algo?</h2><p>Las pruebas técnicas no pueden decidir si una creación es clara o divertida.</p></div>
+ <form id="review-form">
+ <label>Propuesta que revisas<select id="review-target"><option value="a">A</option><option value="b">B</option></select></label>
+ <label>¿Entendiste qué hacer sin explicación externa?<select name="clarity"><option value="unreviewed">Sin revisar</option><option value="yes">Sí</option><option value="partial">A medias</option><option value="no">No</option></select></label>
+ <label>¿Manipularla te ayudó a comprender la causa y la consecuencia?<select name="learning"><option value="unreviewed">Sin revisar</option><option value="yes">Sí</option><option value="partial">A medias</option><option value="no">No</option></select></label>
+ <label>¿Te dieron ganas de experimentar de nuevo?<select name="engagement"><option value="unreviewed">Sin revisar</option><option value="yes">Sí</option><option value="partial">A medias</option><option value="no">No</option></select></label>
+ <label>¿Es cómoda en una pantalla de teléfono?<select name="mobile"><option value="unreviewed">Sin revisar</option><option value="yes">Sí</option><option value="partial">A medias</option><option value="no">No</option></select></label>
+ <label class="wide">Qué entendiste, dónde te perdiste y qué cambiarías<textarea name="notes" rows="4" placeholder="Ejemplo: vi llegar la parte 3, pero no entendí por qué no se entregó todavía."></textarea></label>
+ <button type="submit">Guardar revisión en este navegador</button><button type="button" id="export">Descargar informe para otro agente</button><output id="review-status" aria-live="polite"></output>
+ </form>
+</section>
+<details class="inspector"><summary>Estado y acciones · para revisar la implementación</summary><pre id="state-output">Esperando una propuesta…</pre></details>
+<footer>Proyecto independiente. Documentación y guía del agente dentro de esta carpeta: README.md, AGENTS.md y docs/. No se modifica Packet Empire.</footer>
+</main></body></html>
